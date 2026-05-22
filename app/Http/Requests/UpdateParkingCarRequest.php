@@ -12,7 +12,8 @@ class UpdateParkingCarRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        // Use policy to check authorization
+        return auth()->check();
     }
 
     /**

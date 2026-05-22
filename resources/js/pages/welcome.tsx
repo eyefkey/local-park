@@ -1,5 +1,5 @@
 import { type SharedData } from '@/types';
-import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import { Head, Link, useForm, usePage, router } from '@inertiajs/react';
 import { useState, useEffect, useRef } from 'react';
 
 export default function Welcome() {
@@ -84,9 +84,9 @@ export default function Welcome() {
                 <link rel="preconnect" href="https://fonts.bunny.net" />
                 <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
             </Head>
-            <div className="flex min-h-screen flex-col items-center bg-[#FDFDFC] p-6 text-[#1b1b18] lg:justify-center lg:p-8 dark:bg-[#0a0a0a]">
-                <header className="mb-6 w-full max-w-[335px] text-sm lg:max-w-4xl">
-                    <nav className="flex items-center justify-center gap-8">
+            <div className="flex min-h-screen flex-col items-center bg-[#FDFDFC] p-6 text-[#1b1b18] md:p-8 lg:justify-center lg:p-8 dark:bg-[#0a0a0a]">
+                <header className="mb-6 w-full max-w-[335px] text-sm md:max-w-2xl lg:max-w-4xl">
+                    <nav className="flex items-center justify-center gap-4 md:gap-8">
                         {/* Home Link */}
                         <Link
                             href={route('home')}
@@ -148,39 +148,39 @@ export default function Welcome() {
                         )}
                     </nav>
                 </header>
-                <div className="flex w-full items-center justify-center opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0">
-                    <main className="flex w-full max-w-[335px] flex-col lg:max-w-7xl lg:flex-row lg:gap-8 lg:items-start">
-                        <div className="w-full rounded-md border border-[#19140020] bg-white p-6 shadow-sm dark:border-[#3E3E3A] dark:bg-[#141414] lg:max-w-md lg:flex-shrink-0">
-                            <h1 className="mb-4 text-xl font-semibold">Visitor / Vehicle Details</h1>
+                <div className="flex w-full items-center justify-center opacity-100 transition-opacity duration-750 md:grow lg:grow starting:opacity-0">
+                    <main className="flex w-full max-w-[335px] flex-col md:max-w-3xl lg:max-w-7xl md:gap-6 lg:flex-row lg:gap-8 lg:items-start">
+                        <div className="w-full rounded-md border border-[#19140020] bg-white p-6 shadow-sm dark:border-[#3E3E3A] dark:bg-[#141414] md:p-8 lg:max-w-md lg:flex-shrink-0">
+                            <h1 className="mb-4 text-xl font-semibold text-[#1b1b18] dark:text-[#EDEDEC]">Visitor / Vehicle Details</h1>
                             <form onSubmit={submit} className="space-y-4">
                                 <div>
-                                    <label htmlFor="full_name" className="mb-1 block text-sm font-medium">Full Name</label>
+                                    <label htmlFor="full_name" className="mb-1 block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Full Name</label>
                                     <input
                                         id="full_name"
                                         type="text"
                                         value={data.full_name}
                                         onChange={e => setData('full_name', e.target.value)}
                                         required
-                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 text-sm outline-none focus:border-[#19150180] dark:border-[#3E3E3A] dark:focus:border-[#62605b]"
+                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 md:py-3 text-sm md:text-base text-[#1b1b18] outline-none placeholder:text-[#555] focus:border-[#19150180] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:placeholder:text-[#9f9f9d] dark:focus:border-[#62605b]"
                                         placeholder="Juan Dela Cruz"
                                     />
                                     {errors.full_name && <p className="mt-1 text-xs text-red-600">{errors.full_name}</p>}
                                 </div>
                                 <div>
-                                    <label htmlFor="email" className="mb-1 block text-sm font-medium">Email</label>
+                                    <label htmlFor="email" className="mb-1 block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Email</label>
                                     <input
                                         id="email"
                                         type="email"
                                         value={data.email}
                                         onChange={e => setData('email', e.target.value)}
                                         required
-                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 text-sm outline-none focus:border-[#19150180] dark:border-[#3E3E3A] dark:focus:border-[#62605b]"
+                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 md:py-3 text-sm md:text-base text-[#1b1b18] outline-none placeholder:text-[#555] focus:border-[#19150180] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:placeholder:text-[#9f9f9d] dark:focus:border-[#62605b]"
                                         placeholder="you@example.com"
                                     />
                                     {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
                                 </div>
                                 <div>
-                                    <label htmlFor="contact_number" className="mb-1 block text-sm font-medium">Contact Number</label>
+                                    <label htmlFor="contact_number" className="mb-1 block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Contact Number</label>
                                     <input
                                         id="contact_number"
                                         type="tel"
@@ -194,7 +194,7 @@ export default function Welcome() {
                                         required
                                         maxLength={11}
                                         pattern="[0-9]{11}"
-                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 text-sm outline-none focus:border-[#19150180] dark:border-[#3E3E3A] dark:focus:border-[#62605b]"
+                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 md:py-3 text-sm md:text-base text-[#1b1b18] outline-none placeholder:text-[#555] focus:border-[#19150180] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:placeholder:text-[#9f9f9d] dark:focus:border-[#62605b]"
                                         placeholder="09171234567"
                                     />
                                     {errors.contact_number && <p className="mt-1 text-xs text-red-600">{errors.contact_number}</p>}
@@ -203,7 +203,7 @@ export default function Welcome() {
                                     </p>
                                 </div>
                                 <div>
-                                    <label htmlFor="plate_number" className="mb-1 block text-sm font-medium">Plate Number</label>
+                                    <label htmlFor="plate_number" className="mb-1 block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Plate Number</label>
                                     <input
                                         id="plate_number"
                                         type="text"
@@ -216,7 +216,7 @@ export default function Welcome() {
                                         }}
                                         required
                                         maxLength={7}
-                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 text-sm uppercase tracking-wide outline-none focus:border-[#19150180] dark:border-[#3E3E3A] dark:focus:border-[#62605b]"
+                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 md:py-3 text-sm md:text-base text-[#1b1b18] uppercase tracking-wide outline-none placeholder:text-[#555] focus:border-[#19150180] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:placeholder:text-[#9f9f9d] dark:focus:border-[#62605b]"
                                         placeholder="ABC1234"
                                     />
                                     {errors.plate_number && <p className="mt-1 text-xs text-red-600">{errors.plate_number}</p>}
@@ -225,14 +225,14 @@ export default function Welcome() {
                                     </p>
                                 </div>
                                 <div>
-                                    <label htmlFor="license_number" className="mb-1 block text-sm font-medium">License Number</label>
+                                    <label htmlFor="license_number" className="mb-1 block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]">License Number</label>
                                     <input
                                         id="license_number"
                                         type="text"
                                         value={data.license_number}
                                         onChange={e => setData('license_number', e.target.value.toUpperCase())}
                                         required
-                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 text-sm uppercase tracking-wide outline-none focus:border-[#19150180] dark:border-[#3E3E3A] dark:focus:border-[#62605b]"
+                                        className="block w-full rounded-sm border border-[#19140035] bg-transparent px-3 py-2 md:py-3 text-sm md:text-base text-[#1b1b18] uppercase tracking-wide outline-none placeholder:text-[#555] focus:border-[#19150180] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:placeholder:text-[#9f9f9d] dark:focus:border-[#62605b]"
                                         placeholder="D01-23-456789"
                                     />
                                     {errors.license_number && <p className="mt-1 text-xs text-red-600">{errors.license_number}</p>}
@@ -241,7 +241,7 @@ export default function Welcome() {
                                     <button
                                         type="submit"
                                         disabled={processing}
-                                        className="inline-flex w-full items-center justify-center rounded-sm bg-[#1b1b18] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#34342f] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#EDEDEC] dark:text-[#0a0a0a] dark:hover:bg-[#c9c9c8]"
+                                        className="inline-flex w-full items-center justify-center rounded-sm bg-[#1b1b18] px-4 py-2.5 md:py-3 text-sm md:text-base font-medium text-white transition-colors hover:bg-[#34342f] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#EDEDEC] dark:text-[#0a0a0a] dark:hover:bg-[#c9c9c8]"
                                     >
                                         {processing ? 'Submitting...' : 'Submit'}
                                     </button>
@@ -251,25 +251,25 @@ export default function Welcome() {
                         </div>
 
                         {/* Parking Requests Table */}
-                        <div className="w-full rounded-md border border-[#19140020] bg-white p-6 shadow-sm dark:border-[#3E3E3A] dark:bg-[#141414] lg:flex-1 mt-6 lg:mt-0">
-                            <h2 className="mb-4 text-xl font-semibold">Submitted Parking Requests</h2>
-                            <div className="overflow-x-auto">
-                                <table className="w-full text-sm">
+                        <div className="w-full rounded-md border border-[#19140020] bg-white p-6 shadow-sm dark:border-[#3E3E3A] dark:bg-[#141414] md:p-8 lg:flex-1 mt-6 md:mt-0 lg:mt-0">
+                            <h2 className="mb-4 text-xl font-semibold text-[#1b1b18] dark:text-[#EDEDEC]">Submitted Parking Requests</h2>
+                            <div className="overflow-x-auto -mx-2 md:mx-0">
+                                <table className="w-full text-sm min-w-[600px] md:min-w-0">
                                     <thead>
                                         <tr className="border-b border-[#19140020] dark:border-[#3E3E3A]">
-                                            <th className="text-left py-3 px-2 font-medium">Name</th>
-                                            <th className="text-left py-3 px-2 font-medium">Email</th>
-                                            <th className="text-left py-3 px-2 font-medium">Contact</th>
-                                            <th className="text-left py-3 px-2 font-medium">Plate #</th>
-                                            <th className="text-left py-3 px-2 font-medium">License #</th>
-                                            <th className="text-left py-3 px-2 font-medium">Submitted</th>
+                                            <th className="text-left py-3 px-2 font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Name</th>
+                                            <th className="text-left py-3 px-2 font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Email</th>
+                                            <th className="text-left py-3 px-2 font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Plate #</th>
+                                            <th className="text-left py-3 px-2 font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Status</th>
+                                            <th className="text-left py-3 px-2 font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Submitted</th>
+                                            <th className="text-left py-3 px-2 font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {currentData.length === 0 ? (
                                             <tr>
                                                 <td colSpan={6} className="py-8 px-2 text-center text-[#555] dark:text-[#9f9f9d]">
-                                                    {submittedEntries.length === 0 
+                                                    {submittedEntries.length === 0
                                                         ? "No parking requests submitted yet. Submit the form to see entries here."
                                                         : "No entries found on this page."
                                                     }
@@ -278,22 +278,29 @@ export default function Welcome() {
                                         ) : (
                                             currentData.map((entry) => (
                                                 <tr key={entry.id} className="border-b border-[#19140010] dark:border-[#3E3E3A40] hover:bg-[#19140008] dark:hover:bg-[#3E3E3A20]">
-                                                    <td className="py-3 px-2">{entry.full_name}</td>
-                                                    <td className="py-3 px-2 text-xs">{entry.email}</td>
+                                                    <td className="py-3 px-2 text-[#1b1b18] dark:text-[#EDEDEC]">{entry.full_name}</td>
+                                                    <td className="py-3 px-2 text-xs text-[#1b1b18] dark:text-[#EDEDEC]">{entry.email}</td>
+                                                    <td className="py-3 px-2 text-xs uppercase">
+                                                        <span className="inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium dark:bg-green-900 dark:text-green-300">
+                                                            ENCRYPTED
+                                                        </span>
+                                                    </td>
                                                     <td className="py-3 px-2 text-xs">
-                                                        <span className="inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium dark:bg-green-900 dark:text-green-300">
-                                                            ENCRYPTED
-                                                        </span>
-                                                    </td>
-                                                    <td className="py-3 px-2 text-xs uppercase">
-                                                        <span className="inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium dark:bg-green-900 dark:text-green-300">
-                                                            ENCRYPTED
-                                                        </span>
-                                                    </td>
-                                                    <td className="py-3 px-2 text-xs uppercase">
-                                                        <span className="inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium dark:bg-green-900 dark:text-green-300">
-                                                            ENCRYPTED
-                                                        </span>
+                                                        {entry.status === 'parked' && (
+                                                            <span className="inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium dark:bg-blue-900 dark:text-blue-300">
+                                                                Parked
+                                                            </span>
+                                                        )}
+                                                        {entry.status === 'release_requested' && (
+                                                            <span className="inline-block px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs font-medium dark:bg-yellow-900 dark:text-yellow-300">
+                                                                Release Requested
+                                                            </span>
+                                                        )}
+                                                        {entry.status === 'released' && (
+                                                            <span className="inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium dark:bg-green-900 dark:text-green-300">
+                                                                Released
+                                                            </span>
+                                                        )}
                                                     </td>
                                                     <td className="py-3 px-2 text-xs text-[#555] dark:text-[#9f9f9d]">
                                                         {new Date(entry.created_at || entry.submitted_at).toLocaleDateString('en-US', {
@@ -303,28 +310,60 @@ export default function Welcome() {
                                                             minute: '2-digit'
                                                         })}
                                                     </td>
+                                                    <td className="py-3 px-2">
+                                                        {entry.status === 'parked' && (
+                                                            <button
+                                                                onClick={() => {
+                                                                    if (confirm('Request release for this vehicle?')) {
+                                                                        router.post(route('parking.requestRelease', entry.id), {}, {
+                                                                            preserveScroll: true,
+                                                                            onSuccess: () => {
+                                                                                // Update local state
+                                                                                setSubmittedEntries(prev =>
+                                                                                    prev.map(e =>
+                                                                                        e.id === entry.id
+                                                                                            ? { ...e, status: 'release_requested' }
+                                                                                            : e
+                                                                                    )
+                                                                                );
+                                                                            }
+                                                                        });
+                                                                    }
+                                                                }}
+                                                                className="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors dark:bg-blue-700 dark:hover:bg-blue-600"
+                                                            >
+                                                                Request Release
+                                                            </button>
+                                                        )}
+                                                        {entry.status === 'release_requested' && (
+                                                            <span className="text-xs text-[#555] dark:text-[#9f9f9d] italic">Pending approval</span>
+                                                        )}
+                                                        {entry.status === 'released' && (
+                                                            <span className="text-xs text-green-600 dark:text-green-400 font-medium">✓ Approved</span>
+                                                        )}
+                                                    </td>
                                                 </tr>
                                             ))
                                         )}
                                     </tbody>
                                 </table>
                             </div>
-                            
+
                             {/* Pagination */}
                             {totalPages > 1 && (
-                                <div className="flex items-center justify-between mt-6">
-                                    <div className="text-sm text-[#555] dark:text-[#9f9f9d]">
+                                <div className="flex flex-col md:flex-row items-center justify-between mt-6 gap-4">
+                                    <div className="text-sm text-[#555] dark:text-[#9f9f9d] order-2 md:order-1">
                                         Showing {startIndex + 1}-{Math.min(endIndex, submittedEntries.length)} of {submittedEntries.length} entries
                                     </div>
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-2 order-1 md:order-2">
                                         <button
                                             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                                             disabled={currentPage === 1}
-                                            className="px-3 py-1 text-sm border border-[#19140035] rounded hover:bg-[#19140008] disabled:opacity-50 disabled:cursor-not-allowed dark:border-[#3E3E3A] dark:hover:bg-[#3E3E3A20]"
+                                            className="px-3 py-1 text-sm text-[#1b1b18] border border-[#19140035] rounded hover:bg-[#19140008] disabled:opacity-50 disabled:cursor-not-allowed dark:text-[#EDEDEC] dark:border-[#3E3E3A] dark:hover:bg-[#3E3E3A20]"
                                         >
                                             Previous
                                         </button>
-                                        
+
                                         {/* Page numbers */}
                                         {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
                                             <button
@@ -333,17 +372,17 @@ export default function Welcome() {
                                                 className={`px-3 py-1 text-sm rounded ${
                                                     currentPage === page
                                                         ? 'bg-[#1b1b18] text-white dark:bg-[#EDEDEC] dark:text-[#0a0a0a]'
-                                                        : 'border border-[#19140035] hover:bg-[#19140008] dark:border-[#3E3E3A] dark:hover:bg-[#3E3E3A20]'
+                                                        : 'text-[#1b1b18] border border-[#19140035] hover:bg-[#19140008] dark:text-[#EDEDEC] dark:border-[#3E3E3A] dark:hover:bg-[#3E3E3A20]'
                                                 }`}
                                             >
                                                 {page}
                                             </button>
                                         ))}
-                                        
+
                                         <button
                                             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                                             disabled={currentPage === totalPages}
-                                            className="px-3 py-1 text-sm border border-[#19140035] rounded hover:bg-[#19140008] disabled:opacity-50 disabled:cursor-not-allowed dark:border-[#3E3E3A] dark:hover:bg-[#3E3E3A20]"
+                                            className="px-3 py-1 text-sm text-[#1b1b18] border border-[#19140035] rounded hover:bg-[#19140008] disabled:opacity-50 disabled:cursor-not-allowed dark:text-[#EDEDEC] dark:border-[#3E3E3A] dark:hover:bg-[#3E3E3A20]"
                                         >
                                             Next
                                         </button>

@@ -11,7 +11,8 @@ class StoreParkingCarRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true; // adjust if you add auth checks later
+        // Allow both public and authenticated users to create parking registrations
+        return true;
     }
 
     /**

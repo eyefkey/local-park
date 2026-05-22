@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -44,5 +45,37 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Check if user is admin
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Check if user is park assistant
+     */
+    public function isParkAssistant(): bool
+    {
+        return $this->role === 'park_assistant';
+    }
+
+    /**
+     * Check if user can access dashboard
+     */
+    public function canAccessDashboard(): bool
+    {
+        return $this->isAdmin();
+    }
+
+    /**
+     * Get parking cars created by this user
+     */
+    public function parkingCars()
+    {
+        return $this->hasMany(ParkingCar::class);
     }
 }

@@ -163,6 +163,7 @@ export default function Dashboard() {
                                     <th className="text-left py-3 px-2 font-medium">Contact</th>
                                     <th className="text-left py-3 px-2 font-medium">Plate #</th>
                                     <th className="text-left py-3 px-2 font-medium">License #</th>
+                                    <th className="text-left py-3 px-2 font-medium">Status</th>
                                     <th className="text-left py-3 px-2 font-medium">Created</th>
                                     <th className="text-left py-3 px-2 font-medium">Actions</th>
                                 </tr>
@@ -170,7 +171,7 @@ export default function Dashboard() {
                             <tbody>
                                 {currentData.length === 0 ? (
                                     <tr>
-                                        <td colSpan={7} className="py-8 px-2 text-center text-[#555] dark:text-[#9f9f9d]">
+                                        <td colSpan={8} className="py-8 px-2 text-center text-[#555] dark:text-[#9f9f9d]">
                                             {searchTerm ? 'No results found for your search.' : 'No parking registrations found.'}
                                         </td>
                                     </tr>
@@ -240,6 +241,17 @@ export default function Dashboard() {
                                                         />
                                                         {errors.license_number && <span className="text-xs text-red-500">{errors.license_number}</span>}
                                                     </td>
+                                                    <td className="py-3 px-2">
+                                                        <select
+                                                            value={data.status || 'parked'}
+                                                            onChange={(e) => setData('status', e.target.value)}
+                                                            className="w-full rounded border border-[#19140035] px-2 py-1 text-xs dark:border-[#3E3E3A] dark:bg-[#141414]"
+                                                        >
+                                                            <option value="parked">Parked</option>
+                                                            <option value="release_requested">Release Requested</option>
+                                                            <option value="released">Released</option>
+                                                        </select>
+                                                    </td>
                                                     <td className="py-3 px-2 text-xs text-[#555] dark:text-[#9f9f9d]">
                                                         {new Date(car.created_at).toLocaleDateString('en-US', {
                                                             month: 'short',
@@ -274,6 +286,23 @@ export default function Dashboard() {
                                                     <td className="py-3 px-2 text-xs">{car.contact_number}</td>
                                                     <td className="py-3 px-2 font-mono text-xs uppercase">{car.plate_number}</td>
                                                     <td className="py-3 px-2 font-mono text-xs uppercase">{car.license_number}</td>
+                                                    <td className="py-3 px-2 text-xs">
+                                                        {car.status === 'parked' && (
+                                                            <span className="inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium dark:bg-blue-900 dark:text-blue-300">
+                                                                Parked
+                                                            </span>
+                                                        )}
+                                                        {car.status === 'release_requested' && (
+                                                            <span className="inline-block px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs font-medium dark:bg-yellow-900 dark:text-yellow-300">
+                                                                Release Requested
+                                                            </span>
+                                                        )}
+                                                        {car.status === 'released' && (
+                                                            <span className="inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium dark:bg-green-900 dark:text-green-300">
+                                                                Released
+                                                            </span>
+                                                        )}
+                                                    </td>
                                                     <td className="py-3 px-2 text-xs text-[#555] dark:text-[#9f9f9d]">
                                                         {new Date(car.created_at).toLocaleDateString('en-US', {
                                                             month: 'short',
@@ -283,7 +312,30 @@ export default function Dashboard() {
                                                         })}
                                                     </td>
                                                     <td className="py-3 px-2">
-                                                        <div className="flex gap-2">
+                                                        <div className="flex gap-2 flex-wrap">
+                                                            {car.status === 'release_requested' && (
+                                                                <button
+                                                                    onClick={() => {
+                                                                        if (confirm('Approve release for ' + car.full_name + '?')) {
+                                                                            router.post(route('parking.approveRelease', car.id), {}, {
+                                                                                preserveScroll: true,
+                                                                                onSuccess: () => {
+                                                                                    setParkingCars(prev =>
+                                                                                        prev.map(c =>
+                                                                                            c.id === car.id
+                                                                                                ? { ...c, status: 'released' }
+                                                                                                : c
+                                                                                        )
+                                                                                    );
+                                                                                }
+                                                                            });
+                                                                        }
+                                                                    }}
+                                                                    className="px-2 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700"
+                                                                >
+                                                                    Approve Release
+                                                                </button>
+                                                            )}
                                                             <button
                                                                 onClick={() => handleEdit(car)}
                                                                 className="px-2 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700"
@@ -294,7 +346,7 @@ export default function Dashboard() {
                                                                 onClick={() => setShowConfirmDelete(car.id)}
                                                                 className="px-2 py-1 text-xs bg-red-600 text-white rounded hover:bg-red-700"
                                                             >
-                                                                Release
+                                                                Delete
                                                             </button>
                                                         </div>
                                                     </td>

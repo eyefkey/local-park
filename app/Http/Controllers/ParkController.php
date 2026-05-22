@@ -43,6 +43,7 @@ class ParkController extends Controller
         try {
             $validated = $request->validated();
             $parkingCar = ParkingCar::create([
+                'user_id' => auth()->id(), // null if not authenticated (public submission)
                 'full_name' => $validated['full_name'],
                 'email' => $validated['email'],
                 'contact_number' => $validated['contact_number'],
@@ -98,5 +99,39 @@ class ParkController extends Controller
     {
         $parkingCars = ParkingCar::all();
         return response()->json($parkingCars);
+    }
+
+    /**
+     * Request release for a parking car
+     */
+    public function requestRelease(ParkingCar $parkingCar)
+    {
+        try {
+            if ($parkingCar->requestRelease()) {
+                return back()->with('success', 'Release request submitted successfully! Please wait for approval.');
+            }
+
+            return back()->with('error', 'Cannot request release. Vehicle status: ' . $parkingCar->status);
+        } catch (\Exception $e) {
+            Log::error('Failed to request release for ParkingCar id=' . $parkingCar->id . ' : ' . $e->getMessage());
+            return back()->with('error', 'Failed to submit release request');
+        }
+    }
+
+    /**
+     * Approve release for a parking car (admin/assistant only)
+     */
+    public function approveRelease(ParkingCar $parkingCar)
+    {
+        try {
+            if ($parkingCar->approveRelease()) {
+                return back()->with('success', 'Vehicle release approved successfully!');
+            }
+
+            return back()->with('error', 'Cannot approve release. Vehicle status: ' . $parkingCar->status);
+        } catch (\Exception $e) {
+            Log::error('Failed to approve release for ParkingCar id=' . $parkingCar->id . ' : ' . $e->getMessage());
+            return back()->with('error', 'Failed to approve release');
+        }
     }
 }

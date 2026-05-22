@@ -1,7 +1,9 @@
 {
+  "buildCommand": null,
+  "outputDirectory": ".",
   "routes": [
     {
-      "src": "/",
+      "src": "/(.*)",
       "dest": "/index.html"
     }
   ]

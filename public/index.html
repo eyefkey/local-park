@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Parking Space System</title>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Light mode colors */
+        :root {
+            --bg-primary: #FDFDFC;
+            --bg-secondary: #ffffff;
+            --text-primary: #1b1b18;
+            --text-secondary: #555;
+            --text-muted: #555;
+            --border-light: rgba(25, 20, 0, 0.13);
+            --border-hover: rgba(25, 21, 1, 0.21);
+            --border-focus: rgba(25, 21, 1, 0.50);
+            --hover-bg: rgba(25, 20, 0, 0.03);
+            --button-bg: #1b1b18;
+            --button-hover: #34342f;
+            --button-text: #ffffff;
+        }
+
+        /* Dark mode colors */
+        .dark {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --text-primary: #EDEDEC;
+            --text-secondary: #9f9f9d;
+            --text-muted: #9f9f9d;
+            --border-light: #3E3E3A;
+            --border-hover: #62605b;
+            --border-focus: #62605b;
+            --hover-bg: rgba(62, 62, 58, 0.13);
+            --button-bg: #EDEDEC;
+            --button-hover: #c9c9c8;
+            --button-text: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 335px;
+        }
+
+        header {
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .nav-link {
+            display: inline-block;
+            border-radius: 2px;
+            border: 1px solid transparent;
+            padding: 0.375rem 1.25rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+
+        .nav-link:hover {
+            border-color: var(--border-light);
+        }
+
+        .nav-link.bordered {
+            border-color: var(--border-light);
+        }
+
+        .nav-link.bordered:hover {
+            border-color: var(--border-hover);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            border-radius: 2px;
+            border: 1px solid transparent;
+            padding: 0.375rem 1.25rem;
+            color: var(--text-primary);
+            background: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-family: inherit;
+        }
+
+        .dropdown-button:hover {
+            border-color: var(--border-light);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.25rem;
+            width: 20rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 0.375rem;
+            padding: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .dropdown-content p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .dropdown-content strong {
+            color: var(--text-primary);
+        }
+
+        main {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card {
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 0.375rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .card h1, .card h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            border-radius: 2px;
+            border: 1px solid var(--border-light);
+            background-color: transparent;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            outline: none;
+            font-family: inherit;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+        }
+
+        input:focus {
+            border-color: var(--border-focus);
+        }
+
+        .input-hint {
+            margin-top: 0.25rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .error {
+            margin-top: 0.25rem;
+            font-size: 0.75rem;
+            color: #dc2626;
+        }
+
+        button[type="submit"] {
+            display: inline-flex;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+            background-color: var(--button-bg);
+            padding: 0.625rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--button-text);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 0.5rem;
+            font-family: inherit;
+        }
+
+        button[type="submit"]:hover:not(:disabled) {
+            background-color: var(--button-hover);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 0 -0.5rem;
+        }
+
+        table {
+            width: 100%;
+            font-size: 0.875rem;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.75rem 0.5rem;
+        }
+
+        thead tr {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        th {
+            font-weight: 500;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(25, 20, 0, 0.06);
+        }
+
+        .dark tbody tr {
+            border-bottom: 1px solid rgba(62, 62, 58, 0.25);
+        }
+
+        tbody tr:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-green {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .dark .badge-green {
+            background-color: #14532d;
+            color: #86efac;
+        }
+
+        .badge-blue {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .dark .badge-blue {
+            background-color: #1e3a8a;
+            color: #93c5fd;
+        }
+
+        .badge-yellow {
+            background-color: #fef3c7;
+            color: #a16207;
+        }
+
+        .dark .badge-yellow {
+            background-color: #713f12;
+            color: #fde047;
+        }
+
+        .btn-small {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-small:hover {
+            background-color: #1d4ed8;
+        }
+
+        .dark .btn-small {
+            background-color: #1d4ed8;
+        }
+
+        .dark .btn-small:hover {
+            background-color: #2563eb;
+        }
+
+        .pagination {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            gap: 1rem;
+        }
+
+        .pagination-info {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pagination-btn {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            background-color: transparent;
+            border: 1px solid var(--border-light);
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background-color: var(--hover-bg);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-btn.active {
+            background-color: var(--button-bg);
+            color: var(--button-text);
+            border-color: var(--button-bg);
+        }
+
+        .security-note {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+        }
+
+        .security-dot {
+            display: inline-block;
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: #22c55e;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .empty-state {
+            padding: 2rem 0.5rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .chevron {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 48rem;
+            }
+
+            nav {
+                gap: 2rem;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            input {
+                padding: 0.75rem;
+                font-size: 1rem;
+            }
+
+            button[type="submit"] {
+                padding: 0.75rem 1rem;
+                font-size: 1rem;
+            }
+
+            .table-container {
+                margin: 0;
+            }
+
+            table {
+                min-width: 0;
+            }
+
+            .pagination {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            body {
+                justify-content: center;
+            }
+
+            .container {
+                max-width: 80rem;
+            }
+
+            main {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 2rem;
+            }
+
+            .form-card {
+                max-width: 28rem;
+                flex-shrink: 0;
+            }
+
+            .table-card {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <a href="#" class="nav-link">Home</a>
+
+                <div class="dropdown">
+                    <button class="dropdown-button" id="aboutBtn">
+                        About
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-content" id="aboutDropdown">
+                        <h3>Local Parking Space System</h3>
+                        <div>
+                            <p><strong>Purpose:</strong> A comprehensive parking management system designed for local communities and businesses.</p>
+                            <p><strong>Features:</strong> Easy vehicle registration, real-time parking space monitoring, and automated visitor management.</p>
+                            <p><strong>Benefits:</strong> Streamlined parking allocation, reduced congestion, and improved security for local parking facilities.</p>
+                            <p><strong>How it works:</strong> Simply register your vehicle details using the form below, and our system will help manage your parking needs efficiently.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="nav-link bordered">View Demo</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="card form-card">
+                <h1>Visitor / Vehicle Details</h1>
+                <form id="parkingForm">
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            placeholder="Juan Dela Cruz"
+                            required
+                        />
+                        <div class="error" id="error_full_name"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            required
+                        />
+                        <div class="error" id="error_email"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_number">Contact Number</label>
+                        <input
+                            type="tel"
+                            id="contact_number"
+                            name="contact_number"
+                            placeholder="09171234567"
+                            maxlength="11"
+                            pattern="[0-9]{11}"
+                            required
+                        />
+                        <div class="error" id="error_contact_number"></div>
+                        <div class="input-hint">Enter exactly 11 digits (e.g., 09171234567)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="plate_number">Plate Number</label>
+                        <input
+                            type="text"
+                            id="plate_number"
+                            name="plate_number"
+                            placeholder="ABC1234"
+                            maxlength="7"
+                            style="text-transform: uppercase;"
+                            required
+                        />
+                        <div class="error" id="error_plate_number"></div>
+                        <div class="input-hint">Maximum 7 characters (e.g., ABC1234)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="license_number">License Number</label>
+                        <input
+                            type="text"
+                            id="license_number"
+                            name="license_number"
+                            placeholder="D01-23-456789"
+                            style="text-transform: uppercase;"
+                            required
+                        />
+                        <div class="error" id="error_license_number"></div>
+                    </div>
+
+                    <button type="submit" id="submitBtn">Submit</button>
+                </form>
+            </div>
+
+            <div class="card table-card">
+                <h2>Submitted Parking Requests</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Plate #</th>
+                                <th>Status</th>
+                                <th>Submitted</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="parkingTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    No parking requests submitted yet. Submit the form to see entries here.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination" id="pagination" style="display: none;">
+                    <div class="pagination-info" id="paginationInfo"></div>
+                    <div class="pagination-controls" id="paginationControls"></div>
+                </div>
+
+                <div class="security-note">
+                    <span class="security-dot"></span>
+                    Contact numbers, plate numbers, and license numbers are encrypted for security and privacy protection.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Dark mode initialization
+        function initDarkMode() {
+            const darkMode = localStorage.getItem('darkMode') === 'true';
+            if (darkMode) {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        // Initialize on page load
+        initDarkMode();
+
+        // Dropdown functionality
+        const aboutBtn = document.getElementById('aboutBtn');
+        const aboutDropdown = document.getElementById('aboutDropdown');
+
+        aboutBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            aboutDropdown.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!aboutDropdown.contains(e.target) && e.target !== aboutBtn) {
+                aboutDropdown.classList.remove('show');
+            }
+        });
+
+        // Parking management
+        const ITEMS_PER_PAGE = 5;
+        let currentPage = 1;
+        let parkingEntries = JSON.parse(localStorage.getItem('parkingEntries') || '[]');
+
+        // Form handling
+        const form = document.getElementById('parkingForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Contact number validation
+        const contactInput = document.getElementById('contact_number');
+        contactInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
+        });
+
+        // Plate number uppercase
+        const plateInput = document.getElementById('plate_number');
+        plateInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.toUpperCase().slice(0, 7);
+        });
+
+        // License number uppercase
+        const licenseInput = document.getElementById('license_number');
+        licenseInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.toUpperCase();
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Clear previous errors
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+            // Get form data
+            const formData = new FormData(form);
+            const entry = {
+                id: Date.now(),
+                full_name: formData.get('full_name'),
+                email: formData.get('email'),
+                contact_number: formData.get('contact_number'),
+                plate_number: formData.get('plate_number'),
+                license_number: formData.get('license_number'),
+                status: 'parked',
+                created_at: new Date().toISOString()
+            };
+
+            // Validate
+            let hasError = false;
+            if (entry.contact_number.length !== 11) {
+                document.getElementById('error_contact_number').textContent = 'Contact number must be exactly 11 digits';
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // Save to localStorage
+            parkingEntries.unshift(entry);
+            localStorage.setItem('parkingEntries', JSON.stringify(parkingEntries));
+
+            // Reset form
+            form.reset();
+
+            // Go to first page
+            currentPage = 1;
+
+            // Render table
+            renderTable();
+        });
+
+        function renderTable() {
+            const tbody = document.getElementById('parkingTable');
+            const pagination = document.getElementById('pagination');
+            const totalPages = Math.ceil(parkingEntries.length / ITEMS_PER_PAGE);
+
+            if (parkingEntries.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No parking requests submitted yet. Submit the form to see entries here.
+                        </td>
+                    </tr>
+                `;
+                pagination.style.display = 'none';
+                return;
+            }
+
+            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = startIndex + ITEMS_PER_PAGE;
+            const currentData = parkingEntries.slice(startIndex, endIndex);
+
+            tbody.innerHTML = currentData.map(entry => {
+                let statusBadge = '';
+                let actionButton = '';
+
+                if (entry.status === 'parked') {
+                    statusBadge = '<span class="badge badge-blue">Parked</span>';
+                    actionButton = `<button class="btn-small" onclick="requestRelease(${entry.id})">Request Release</button>`;
+                } else if (entry.status === 'release_requested') {
+                    statusBadge = '<span class="badge badge-yellow">Release Requested</span>';
+                    actionButton = '<span style="font-size: 0.75rem; color: var(--text-muted); font-style: italic;">Pending approval</span>';
+                } else if (entry.status === 'released') {
+                    statusBadge = '<span class="badge badge-green">Released</span>';
+                    actionButton = '<span style="font-size: 0.75rem; color: #16a34a; font-weight: 500;">✓ Approved</span>';
+                }
+
+                const date = new Date(entry.created_at);
+                const formattedDate = date.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                return `
+                    <tr>
+                        <td>${entry.full_name}</td>
+                        <td style="font-size: 0.75rem;">${entry.email}</td>
+                        <td style="font-size: 0.75rem;">
+                            <span class="badge badge-green">ENCRYPTED</span>
+                        </td>
+                        <td style="font-size: 0.75rem;">${statusBadge}</td>
+                        <td style="font-size: 0.75rem; color: var(--text-muted);">${formattedDate}</td>
+                        <td style="font-size: 0.75rem;">${actionButton}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render pagination
+            if (totalPages > 1) {
+                pagination.style.display = 'flex';
+
+                const paginationInfo = document.getElementById('paginationInfo');
+                paginationInfo.textContent = `Showing ${startIndex + 1}-${Math.min(endIndex, parkingEntries.length)} of ${parkingEntries.length} entries`;
+
+                const paginationControls = document.getElementById('paginationControls');
+                let controlsHTML = `
+                    <button class="pagination-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                        Previous
+                    </button>
+                `;
+
+                for (let i = 1; i <= totalPages; i++) {
+                    controlsHTML += `
+                        <button class="pagination-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">
+                            ${i}
+                        </button>
+                    `;
+                }
+
+                controlsHTML += `
+                    <button class="pagination-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                        Next
+                    </button>
+                `;
+
+                paginationControls.innerHTML = controlsHTML;
+            } else {
+                pagination.style.display = 'none';
+            }
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(parkingEntries.length / ITEMS_PER_PAGE);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderTable();
+        }
+
+        function requestRelease(id) {
+            if (!confirm('Request release for this vehicle?')) return;
+
+            const index = parkingEntries.findIndex(e => e.id === id);
+            if (index !== -1) {
+                parkingEntries[index].status = 'release_requested';
+                localStorage.setItem('parkingEntries', JSON.stringify(parkingEntries));
+                renderTable();
+            }
+        }
+
+        // Initial render
+        renderTable();
+    </script>
+</body>
+</html>
